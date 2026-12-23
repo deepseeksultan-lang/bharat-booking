@@ -91,7 +91,7 @@ const CONFIG = {
   },
   years: [2027, 2028],
   // Optional: URL of your form/backend that receives submissions (POST JSON). Leave "" to skip.
-  submitUrl: ""
+  submitUrl: "https://script.google.com/macros/s/AKfycbzplcnkEhRgREbgJBtVZ0C-S-YKGkiA-jf1SE-gNIRDaOY4sfupSgQKz-LCLX4C0DtT/exec"
 };
 
 // ============ LANGUAGES ============
@@ -553,7 +553,7 @@ async function send(type) {
   try {
     const r = await fetch(CONFIG.submitUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
     return await r.json();
